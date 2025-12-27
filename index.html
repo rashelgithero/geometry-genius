@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tailwind resources -->
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- daisy khala resources -->
+      <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- styles link -->
+      <link rel="stylesheet" href="styles.css">
+    <title>Geometry Genius</title>
+    <!-- font links -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Teko:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body class="m-12">
+    <header class="flex justify-between items-center bg-[#1090D81A] rounded-lg px-10 py-5">
+      <div class="">
+        <h1 class="text-5xl font-bold">Interactive</h1>
+        <h3 class="text font-medium text-[#11111199]">Geometry Genius</h3>
+        </div>
+        <button class="btn btn-info text-white">Blog</button>
+    </header>
+    <main class="mt-10">
+      <div class="flex flex-col md:flex-row gap-4">
+        <!-- shape card container -->
+        <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- card-1 -->
+          <div class="card bg-base-100 shadow-sm">
+            <figure class="px-10 pt-10">
+              <img
+                src="/images/triangle.png"
+                alt="Shoes"
+                class="rounded-xl w-full h-full" />
+            </figure>
+            <div class="card-body items-center text-center">
+              <h2 class="card-title">Triangle</h2>
+              <p>Area (A) = 0.5 x b x h</p>
+              <div class="flex items-center mt-2">
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" id="triangle-b" placeholder="b">
+                <span class="mr-2 ml-2"> cm</span>
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" name="" id="triangle-h" placeholder="h">
+                <span class="ml-2">cm</span>
+              </div>
+              <div class="card-actions mt-5">
+                <button onclick="calculateTriangleArea()" class="btn btn-info text-white">Calculate</button>
+              </div>
+            </div>
+          </div>
+        <!-- card-2 -->
+          <div class="card bg-base-100 shadow-sm">
+            <figure class="px-10 pt-10">
+              <img
+                src="/images/rectangle.png"
+                alt="Shoes"
+                class="rounded-xl w-full h-full" />
+            </figure>
+            <div class="card-body items-center text-center">
+              <h2 class="card-title">rectangle</h2>
+              <p>Area (A) = w x l</p>
+              <div class="flex items-center mt-2">
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" id="rectangle-w" placeholder="w">
+                <span class="mr-2 ml-2"> cm</span>
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" name="" id="rectangle-l" placeholder="l">
+                <span class="ml-2">cm</span>
+              </div>
+              <div class="card-actions mt-5">
+                <button onclick="calculateRectangleArea()" class="btn btn-info text-white">Calculate</button>
+              </div>
+            </div>
+          </div>
+        <!-- card-3-->
+          <div class="card bg-base-100 shadow-sm">
+            <figure class="px-10 pt-10">
+              <img
+                src="/images/parallelogram.png"
+                alt="Shoes"
+                class="rounded-xl" />
+            </figure>
+            <div class="card-body items-center text-center">
+              <h2 class="card-title">parallelogram</h2>
+              <p>Area (A) = b x h</p>
+              <div class="flex items-center mt-2">
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" id="parallelogram-b" placeholder="b">
+                <span class="mr-2 ml-2"> cm</span>
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" name="" id="parallelogram-h" placeholder="h">
+                <span class="ml-2">cm</span>
+              </div>
+              <div class="card-actions mt-5">
+                <button onclick="CalculateParallelogramArea()" class="btn btn-info text-white">Calculate</button>
+              </div>
+            </div>
+          </div>
+        <!-- card-4 -->
+          <div class="card bg-base-100 shadow-sm">
+            <figure class="px-10 pt-10">
+              <img
+                src="/images/rhombus.png"
+                alt="Shoes"
+                class="rounded-xl" />
+            </figure>
+            <div class="card-body items-center text-center">
+              <h2 class="card-title">Rhombus</h2>
+              <p>Area (A) = 0.5 x d<sub>1</sub> x d<sub>2</sub></p>
+              <div class="flex items-center mt-2">
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" id="rhombus-1" placeholder='d' >
+                <span class="mr-2 ml-2"> cm</span>
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" name="" id="rhombus-2" placeholder="h">
+                <span class="ml-2">cm</span>
+              </div>
+              <div class="card-actions mt-5">
+                <button onclick="calculateRhombusArea()" class="btn btn-info text-white">Calculate</button>
+              </div>
+            </div>
+          </div>
+        <!-- card-5 -->
+          <div class="card bg-base-100 shadow-sm">
+            <figure class="px-10 pt-10">
+              <img
+                src="/images/pentagon.png"
+                alt="Shoes"
+                class="rounded-xl" />
+            </figure>
+            <div class="card-body items-center text-center">
+              <h2 class="card-title">Pentagon</h2>
+              <p>Area (A) = 0.5 x p x b</p>
+              <div class="flex items-center mt-2">
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" id="pentagon-p" placeholder="p">
+                <span class="mr-2 ml-2"> cm</span>
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" name="" id="pentagon-b" placeholder="b">
+                <span class="ml-2">cm</span>
+              </div>
+              <div class="card-actions mt-5">
+                <button onclick="calculatePentagonArea()" class="btn btn-info text-white">Calculate</button>
+              </div>
+            </div>
+          </div>
+        <!-- card-6 -->
+          <div class="card bg-base-100 shadow-sm">
+            <figure class="px-10 pt-10">
+              <img
+                src="/images/ellipse.png"
+                alt="Shoes"
+                class="rounded-xl" />
+            </figure>
+            <div class="card-body items-center text-center">
+              <h2 class="card-title">Ellipse</h2>
+              <p>Area (A) = πab</p>
+              <div class="flex items-center mt-2">
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" id="ellipse-a" placeholder="a">
+                <span class="mr-2 ml-2"> cm</span>
+                <input class="w-1/2 px-2 py-1 text-xl rounded-md bg-gray-200 border-0 outline-0" type="text" name="" id="ellipse-b" placeholder="b">
+                <span class="ml-2">cm</span>
+              </div>
+              <div class="card-actions mt-5">
+                <button onclick="calculateEllipseArea()" class="btn btn-info text-white">Calculate</button>
+              </div>
+            </div>
+          </div>
+       
+       </div>
+       <!-- area calculating container -->
+        <div id="result-area" class="max-w-96 border-2 border-gray-300 rounded-md">
+          <h3 class="text-3xl text-center p-4">Area Calculation</h3>
+        </div>
+      </div>
+    </main>
+
+    <!-- scripts area -->
+     
+
+     <script src="scripts/base-function.js"></script>
+     <script src="scripts/height-function.js"></script>
+     <script src="scripts/area-function.js"></script>
+      <script src="scripts/rectangle.js"></script>
+      <script src="scripts/parallelogram.js"></script>
+      <script src="scripts/rhombus.js"></script>
+      <script src="scripts/pentagon.js"></script>
+      <script src="scripts/ellipse.js"></script>
+     <script src="scripts/triangle.js"></script>
+</body>
+</html>
